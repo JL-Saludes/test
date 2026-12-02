@@ -13,10 +13,44 @@
       </div>
       <div class="drawer-body mb-2 md:mb-0">
         <ul class="nav navbar-nav me-auto">
+          @guest
+            <li class="nav-item">
+              <a class="nav-link" href="{{ route('login') }}">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ route('register') }}">Sign up</a>
+            </li>
+          @endguest
+          
+          @auth
+            <li class="nav-item">
+              <span class="navlink"> {{ auth()->user()->name }} </span>
+            </li>
+            <li class="nav-item">
+              <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                @csrf
+                <button type="submit" class="btn btn-link nav-link">Logout</button>
+              </form>
+            </li>
+          @endauth
+
           <li class="nav-item">
             <a class="nav-link active" aria-current="page" href="{{ route('home')}}">Home</a>
-            <a class="nav-link active" aria-current="page" href="{{ route('admin.dashboard') }}">Admin Dashboard</a>
           </li>
+          @auth
+            @if (auth()->user()->isAdmin())
+              <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.dashboard') }}">Admin Dashboard</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.programs.index') }}">Programs</a>
+              </li>
+            @else
+              <li class="nav-item">
+                <a class="nav-link" href="{{ route('applicant.dashboard') }}">My Application</a>
+              </li>
+            @endif
+          @endauth
         </ul>
       </div>
 
