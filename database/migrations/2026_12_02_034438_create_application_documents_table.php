@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('application_documents', function (Blueprint $table) {
-            
+
             $table->id();
             $table->foreignId('application_id')->constrained()->cascadeOnDelete();
             $table->string('type', 50);
@@ -20,8 +20,8 @@ return new class extends Migration
             $table->string('path');
             $table->string('mime_type', 100);
             $table->unsignedInteger('size'); // in bytes
-            $table->timestamp();
-            $table->unique(['application_id', 'type']); // one
+            $table->timestamp('submitted_at')->nullable();
+            $table->unique(['application_id', 'type']);
 
         });
     }

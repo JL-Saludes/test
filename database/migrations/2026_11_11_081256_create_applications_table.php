@@ -26,7 +26,6 @@ return new class extends Migration
             $table->string('status', 20)->default('draft')->index();
             $table->text('remarks')->nullable();
             $table->timestamp('submitted_at')->nullable();
-            $table->softDeletes();
         });
     }
 

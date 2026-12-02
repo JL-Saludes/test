@@ -10,6 +10,8 @@ class DashboardController extends Controller
     //
     public function __invoke(Request $request)
     {
-        return view('admin.dashboard');
+        $application = $request->user()->application()->with(['program',  'documents'])->first();
+
+        return view('admin.dashboard', compact('application'));
     }
 }
