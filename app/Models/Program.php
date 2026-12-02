@@ -5,8 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\Application;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 
 class Program extends Model
 {
@@ -20,19 +22,22 @@ class Program extends Model
         'is_active'
     ];
 
-    protected function casts (): array
+    protected function casts(): array
     {
-
         return [
             'is_active' => 'boolean',
-            'slot' => 'integer'
+            'slot' => 'integer',
         ];
-
     }
 
-    public function applications(): HasMany {
-        
+    public function applications(): HasMany
+    {
+        return $this->hasMany(Application::class);
+    }
 
-    return $this->hasMany(Application::class);
+    public function scopeActive(Builder $query): Builder
+    
+    {
+        return $query->where('is_active', true);
     }
 }
